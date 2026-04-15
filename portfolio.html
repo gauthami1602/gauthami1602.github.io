@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gauthami Hanamakonda — Product Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #07080a;
+      --bg1:     #0d0f12;
+      --bg2:     #12151a;
+      --border:  rgba(255,255,255,0.06);
+      --bh:      rgba(255,255,255,0.13);
+      --text:    #f0ece4;
+      --muted:   rgba(240,236,228,0.5);
+      --dim:     rgba(240,236,228,0.26);
+      --lime:    #c8f135;
+      --teal:    #2dd4bf;
+      --orange:  #ff8c42;
+      --blue:    #5b8dee;
+      --red:     #ff4f4f;
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── CANVAS ── */
+    #bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ── LAYOUT ── */
+    .z { position: relative; z-index: 10; }
+    .wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 5rem); }
+
+    /* ── REVEAL ── */
+    .r { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .r.in { opacity: 1; transform: none; }
+    .r.d1 { transition-delay: .08s; }
+    .r.d2 { transition-delay: .16s; }
+    .r.d3 { transition-delay: .24s; }
+    .r.d4 { transition-delay: .32s; }
+
+    /* ══════════════════════════════════
+       NAV — product navbar
+    ══════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 400;
+      height: 58px;
+      background: rgba(7,8,10,.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 100%; max-width: 1360px; margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 5rem);
+      gap: 2rem;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .nav-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px;
+      background: var(--lime); color: #07080a;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem; font-weight: 800;
+      border-radius: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--text); letter-spacing: -0.01em;
+    }
+
+    .nav-version {
+      font-size: 0.62rem; font-weight: 500;
+      color: var(--lime);
+      background: rgba(200,241,53,0.1);
+      border: 1px solid rgba(200,241,53,0.2);
+      padding: 0.15rem 0.5rem; border-radius: 99px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex; gap: 0.2rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 400;
+      color: var(--muted);
+      text-decoration: none; padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      transition: color .2s, background .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .nav-links a.active { color: var(--text); background: rgba(255,255,255,0.07); }
+
+    .nav-cta {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--lime); color: #07080a;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.76rem; font-weight: 700;
+      padding: 0.45rem 1.1rem; border-radius: 8px;
+      text-decoration: none; letter-spacing: 0.01em;
+      transition: opacity .2s, transform .2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover { opacity: .88; transform: translateY(-1px); }
+
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 4.5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+
+    .nav-toggle span { width: 20px; height: 1.5px; background: var(--text); transition: transform .3s, opacity .3s; }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .nav-mob {
+      display: none; position: fixed;
+      top: 58px; left: 0; right: 0;
+      background: rgba(7,8,10,.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); z-index: 399;
+      padding: 1.2rem clamp(1.25rem,5vw,5rem) 1.8rem;
+      flex-direction: column; gap: 0.3rem;
+    }
+
+    .nav-mob.open { display: flex; }
+    .nav-mob a { font-size: 0.9rem; color: var(--muted); text-decoration: none; padding: 0.55rem 0; border-bottom: 1px solid var(--border); transition: color .2s; }
+    .nav-mob a:last-of-type { border-bottom: none; }
+    .nav-mob a:hover { color: var(--lime); }
+
+    /* ══════════════════════════════════
+       HERO — product launch splash
+    ══════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 100px 0 60px;
+    }
+
+    .hero-inner {
+      max-width: 1360px; margin: 0 auto;
+      padding: 0 clamp(1.25rem, 5vw, 5rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 8rem);
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em;
+      color: var(--lime);
+      background: rgba(200,241,53,.08);
+      border: 1px solid rgba(200,241,53,.2);
+      padding: 0.3rem 0.85rem; border-radius: 99px;
+      margin-bottom: 1.6rem;
+      width: fit-content;
+      opacity: 0; animation: slideIn .7s ease .1s forwards;
+    }
+
+    .hero-pill::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--lime); border-radius: 50%;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    .hero-h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: slideIn .8s ease .25s forwards;
+    }
+
+    .hero-h1 .hl {
+      background: linear-gradient(95deg, var(--lime) 0%, var(--teal) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+      color: var(--muted); font-weight: 300; line-height: 1.85;
+      margin-bottom: 2.2rem;
+      opacity: 0; animation: slideIn .8s ease .38s forwards;
+    }
+
+    .hero-actions {
+      display: flex; gap: 0.9rem; flex-wrap: wrap;
+      margin-bottom: 3rem;
+      opacity: 0; animation: slideIn .8s ease .5s forwards;
+    }
+
+    .btn-lime {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--lime); color: #07080a;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.01em;
+      padding: 0.78rem 1.6rem; border-radius: 10px;
+      text-decoration: none; transition: opacity .2s, transform .2s;
+    }
+
+    .btn-lime:hover { opacity: .88; transform: translateY(-2px); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.01em;
+      padding: 0.78rem 1.6rem; border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--bh); background: rgba(255,255,255,.08); transform: translateY(-2px); }
+
+    .hero-social-proof {
+      display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0; animation: slideIn .8s ease .62s forwards;
+    }
+
+    .proof-divider { width: 1px; height: 28px; background: var(--border); }
+
+    .proof-item { display: flex; flex-direction: column; }
+    .proof-val { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em; line-height: 1; }
+    .proof-label { font-size: 0.65rem; color: var(--muted); font-weight: 400; margin-top: 0.15rem; }
+
+    /* Hero right — product card */
+    .hero-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      opacity: 0; animation: slideIn .9s ease .3s forwards;
+    }
+
+    .hero-card-top {
+      padding: 1.6rem 1.8rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .product-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--text);
+    }
+
+    .product-tag {
+      font-size: 0.65rem; font-weight: 600;
+      color: var(--lime);
+      background: rgba(200,241,53,.1);
+      border: 1px solid rgba(200,241,53,.2);
+      padding: 0.2rem 0.6rem; border-radius: 6px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .card-metrics {
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 1.4rem 1.8rem; gap: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cm {
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem 1.1rem;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .cm:hover { border-color: var(--bh); transform: translateY(-2px); }
+
+    .cm-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.7rem; font-weight: 700; line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .cm-val.lime { color: var(--lime); }
+    .cm-val.teal { color: var(--teal); }
+    .cm-val.orange { color: var(--orange); }
+    .cm-val.blue { color: var(--blue); }
+
+    .cm-label { font-size: 0.7rem; color: var(--muted); }
+
+    .card-stack {
+      padding: 1.2rem 1.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stack-label { font-size: 0.63rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.75rem; }
+
+    .stack-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .sp {
+      font-size: 0.68rem; font-weight: 500;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.28rem 0.65rem; border-radius: 6px;
+      transition: border-color .2s, color .2s;
+    }
+
+    .sp:hover { border-color: var(--bh); color: var(--text); }
+
+    .card-status {
+      padding: 1rem 1.8rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .status-dot {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; color: var(--teal); font-weight: 500;
+    }
+
+    .status-dot::before {
+      content: '';
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 3px rgba(45,212,191,.2);
+      animation: blink 1.6s ease-in-out infinite;
+    }
+
+    .status-hire {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem; font-weight: 700;
+      color: var(--bg);
+      background: var(--lime);
+      padding: 0.28rem 0.75rem; border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes slideIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: none; } }
+
+    /* ══════════════════════════════════
+       PROBLEM → SOLUTION BAND
+    ══════════════════════════════════ */
+    #tagline {
+      padding: clamp(2.5rem, 5vw, 5rem) 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg1);
+    }
+
+    .tagline-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+
+    .tagline-text {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 700; letter-spacing: -0.025em;
+      color: var(--text); max-width: 700px; line-height: 1.3;
+    }
+
+    .tagline-text em { color: var(--lime); font-style: normal; }
+
+    .tagline-right { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    .tstat { text-align: center; }
+    .tstat-n { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--lime); letter-spacing: -0.03em; line-height: 1; }
+    .tstat-l { font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ══════════════════════════════════
+       FEATURES — "What you get"
+    ══════════════════════════════════ */
+    #features {
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    .section-eyebrow {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--lime);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--text); line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: clamp(0.9rem, 1vw, 1rem);
+      color: var(--muted); font-weight: 300;
+      max-width: 520px; line-height: 1.8;
+    }
+
+    .section-header { margin-bottom: clamp(2.5rem, 5vw, 5rem); }
+
+    /* Feature bento grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .b-card {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(1.4rem, 2vw, 2rem);
+      transition: border-color .25s, transform .25s;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .b-card:hover { border-color: var(--bh); transform: translateY(-3px); }
+
+    .b1 { grid-column: span 5; grid-row: span 2; }
+    .b2 { grid-column: span 7; }
+    .b3 { grid-column: span 4; }
+    .b4 { grid-column: span 3; }
+    .b5 { grid-column: span 4; grid-row: span 1; }
+    .b6 { grid-column: span 8; }
+
+    .b-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; margin-bottom: 1.2rem;
+    }
+
+    .ic-lime { background: rgba(200,241,53,.1); }
+    .ic-teal { background: rgba(45,212,191,.1); }
+    .ic-orange { background: rgba(255,140,66,.1); }
+    .ic-blue { background: rgba(91,141,238,.1); }
+
+    .b-tag {
+      font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--dim);
+      margin-bottom: 0.5rem; display: block;
+    }
+
+    .b-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 0.65rem; line-height: 1.2;
+    }
+
+    .b-body {
+      font-size: clamp(0.8rem, 0.9vw, 0.87rem);
+      color: var(--muted); font-weight: 300; line-height: 1.8;
+    }
+
+    .b-metric {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+      margin: 1rem 0 0.4rem;
+    }
+
+    .b-metric-label { font-size: 0.75rem; color: var(--muted); }
+
+    .b-list {
+      list-style: none; margin-top: 1rem;
+    }
+
+    .b-list li {
+      font-size: 0.82rem; color: var(--muted); font-weight: 300;
+      padding: 0.35rem 0 0.35rem 1.1rem; position: relative;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+
+    .b-list li:last-child { border-bottom: none; }
+
+    .b-list li::before {
+      content: '✓'; position: absolute; left: 0;
+      color: var(--lime); font-size: 0.7rem; top: 0.45rem;
+    }
+
+    /* ══════════════════════════════════
+       EXPERIENCE — timeline as changelog
+    ══════════════════════════════════ */
+    #experience {
+      padding: clamp(4rem, 8vw, 8rem) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .changelog {
+      display: flex; flex-direction: column;
+      gap: 0;
+      border-left: 1px solid var(--border);
+      margin-left: 80px;
+      padding-left: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .cl-item {
+      position: relative;
+      padding: 2rem 0 2rem clamp(1rem, 2vw, 2rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cl-item:last-child { border-bottom: none; }
+
+    .cl-dot {
+      position: absolute;
+      left: calc(-1px - 7px);
+      top: 2.4rem;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      transition: border-color .3s, background .3s;
+    }
+
+    .cl-item:hover .cl-dot { border-color: var(--lime); background: var(--lime); }
+
+    .cl-version {
+      position: absolute;
+      left: calc(-80px - clamp(1.5rem,3vw,3rem) - 1px);
+      width: 76px;
+      top: 2.35rem;
+      text-align: right;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.65rem; font-weight: 700;
+      color: var(--lime);
+      letter-spacing: 0.04em;
+    }
+
+    .cl-company {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--teal);
+      margin-bottom: 0.3rem;
+    }
+
+    .cl-period { font-size: 0.7rem; color: var(--dim); margin-bottom: 0.5rem; }
+
+    .cl-role {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 0.9rem;
+    }
+
+    .cl-bullets { list-style: none; }
+
+    .cl-bullets li {
+      font-size: clamp(0.82rem, 0.9vw, 0.88rem);
+      color: var(--muted); font-weight: 300;
+      line-height: 1.8; padding: 0.22rem 0 0.22rem 1.1rem;
+      position: relative;
+    }
+
+    .cl-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--dim); font-size: 0.75rem; }
+
+    .cl-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.9rem; }
+
+    .ctag {
+      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem; border-radius: 5px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      color: var(--muted); text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════════
+       PROJECTS — product cards
+    ══════════════════════════════════ */
+    #projects { padding: clamp(4rem, 8vw, 8rem) 0; }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .pj {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .pj:hover { border-color: var(--bh); transform: translateY(-4px); }
+
+    .pj-header {
+      padding: 1.5rem 1.6rem 1.2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem;
+    }
+
+    .pj-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.65rem; font-weight: 800;
+      color: var(--dim); letter-spacing: 0.1em;
+    }
+
+    .pj-result {
+      font-size: 0.65rem; font-weight: 600;
+      padding: 0.22rem 0.65rem; border-radius: 99px;
+      letter-spacing: 0.04em; white-space: nowrap;
+    }
+
+    .res-lime { color: var(--lime); background: rgba(200,241,53,.08); border: 1px solid rgba(200,241,53,.2); }
+    .res-teal { color: var(--teal); background: rgba(45,212,191,.08); border: 1px solid rgba(45,212,191,.2); }
+    .res-orange { color: var(--orange); background: rgba(255,140,66,.08); border: 1px solid rgba(255,140,66,.2); }
+    .res-blue { color: var(--blue); background: rgba(91,141,238,.08); border: 1px solid rgba(91,141,238,.2); }
+
+    .pj-body { padding: 1.4rem 1.6rem; flex: 1; }
+
+    .pj-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 0.45rem;
+    }
+
+    .pj-stack { font-size: 0.7rem; color: var(--dim); font-style: italic; margin-bottom: 0.9rem; }
+    .pj-desc { font-size: clamp(0.8rem, 0.9vw, 0.87rem); color: var(--muted); font-weight: 300; line-height: 1.8; }
+
+    /* ══════════════════════════════════
+       SKILLS — product spec sheet
+    ══════════════════════════════════ */
+    #skills {
+      padding: clamp(4rem, 8vw, 8rem) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .spec-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color .25s;
+    }
+
+    .spec-card:hover { border-color: var(--bh); }
+
+    .spec-icon { font-size: 1.3rem; margin-bottom: 0.8rem; }
+
+    .spec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem; font-weight: 700; color: var(--text);
+      letter-spacing: 0.01em; margin-bottom: 1rem;
+    }
+
+    .spec-list { list-style: none; }
+
+    .spec-list li {
+      font-size: clamp(0.78rem, 0.88vw, 0.84rem);
+      color: var(--muted); font-weight: 300;
+      padding: 0.28rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.03);
+      line-height: 1.5;
+    }
+
+    .spec-list li:last-child { border-bottom: none; }
+
+    /* ══════════════════════════════════
+       PLANS — engagement tiers (CTA)
+    ══════════════════════════════════ */
+    #contact {
+      padding: clamp(5rem, 10vw, 10rem) 0;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .plan {
+      background: var(--bg1);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(1.6rem, 2.5vw, 2.4rem);
+      display: flex; flex-direction: column;
+      transition: border-color .25s, transform .25s;
+      position: relative;
+    }
+
+    .plan:hover { border-color: var(--bh); transform: translateY(-4px); }
+
+    .plan-featured {
+      border-color: rgba(200,241,53,.35);
+      background: rgba(200,241,53,.04);
+    }
+
+    .plan-featured:hover { border-color: var(--lime); }
+
+    .plan-featured-badge {
+      position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+      background: var(--lime); color: #07080a;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.62rem; font-weight: 800;
+      padding: 0.2rem 0.9rem;
+      border-radius: 0 0 8px 8px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .plan-type {
+      font-size: 0.63rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+      font-weight: 800; letter-spacing: -0.03em;
+      color: var(--text); margin-bottom: 0.5rem;
+    }
+
+    .plan-desc {
+      font-size: 0.83rem; color: var(--muted); font-weight: 300;
+      line-height: 1.7; margin-bottom: 1.8rem;
+    }
+
+    .plan-perks { list-style: none; flex: 1; margin-bottom: 2rem; }
+
+    .plan-perks li {
+      font-size: 0.82rem; color: var(--muted); font-weight: 300;
+      padding: 0.4rem 0 0.4rem 1.3rem; position: relative;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+
+    .plan-perks li:last-child { border-bottom: none; }
+    .plan-perks li::before { content: '✓'; position: absolute; left: 0; color: var(--lime); font-size: 0.72rem; top: 0.5rem; }
+    .plan-perks li.muted { color: var(--dim); }
+    .plan-perks li.muted::before { content: '–'; color: var(--dim); }
+
+    .plan-cta {
+      display: block; text-align: center;
+      padding: 0.82rem; border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s;
+    }
+
+    .cta-lime { background: var(--lime); color: #07080a; }
+    .cta-lime:hover { opacity: .88; transform: translateY(-1px); }
+    .cta-outline { background: transparent; color: var(--text); border: 1px solid var(--bh); }
+    .cta-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem clamp(1.25rem, 5vw, 5rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+      position: relative; z-index: 10;
+    }
+
+    footer p { font-size: 0.72rem; color: var(--dim); }
+    .foot-links { display: flex; gap: 1.5rem; }
+    .foot-links a { font-size: 0.72rem; color: var(--dim); text-decoration: none; transition: color .2s; }
+    .foot-links a:hover { color: var(--lime); }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .bento { grid-template-columns: repeat(6, 1fr); }
+      .b1 { grid-column: span 6; grid-row: span 1; }
+      .b2 { grid-column: span 6; }
+      .b3 { grid-column: span 3; }
+      .b4 { grid-column: span 3; }
+      .b5 { grid-column: span 3; }
+      .b6 { grid-column: span 3; }
+
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .plans-grid { grid-template-columns: 1fr 1fr; }
+      .plan:last-child { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-toggle { display: flex; }
+
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-card { display: none; }
+      .hero-h1 { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+
+      .tagline-inner { flex-direction: column; gap: 1.5rem; }
+      .tagline-right { gap: 1rem; }
+
+      .changelog { margin-left: 50px; }
+      .cl-version { left: calc(-50px - clamp(1.5rem, 3vw, 3rem) - 1px); width: 46px; font-size: 0.58rem; }
+
+      .proj-grid { grid-template-columns: 1fr; }
+      .plans-grid { grid-template-columns: 1fr; }
+      .plan:last-child { grid-column: span 1; }
+
+      .bento { grid-template-columns: 1fr 1fr; }
+      .b1,.b2,.b3,.b4,.b5,.b6 { grid-column: span 2; grid-row: span 1; }
+      .spec-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-social-proof { gap: 0.8rem; }
+      .proof-divider { display: none; }
+      .bento { grid-template-columns: 1fr; }
+      .b1,.b2,.b3,.b4,.b5,.b6 { grid-column: span 1; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .card-metrics { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<nav class="z">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <span class="nav-badge">GH</span>
+      <span class="nav-name">Gauthami H.</span>
+      <span class="nav-version">v5.0</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#experience">Changelog</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Specs</a></li>
+      <li><a href="#contact">Plans</a></li>
+    </ul>
+    <a href="mailto:gauthami.hana@gmail.com" class="nav-cta">Hire me →</a>
+    <button class="nav-toggle" id="nt" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="nav-mob z" id="nm">
+  <a href="#features">Features</a>
+  <a href="#experience">Changelog</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Specs</a>
+  <a href="#contact">Plans</a>
+  <a href="mailto:gauthami.hana@gmail.com" style="color:var(--lime)">Hire me →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="z">
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div>
+      <div class="hero-pill">Available for new roles</div>
+      <h1 class="hero-h1">
+        The PM who ships.<br>
+        <span class="hl">Products. Impact.</span><br>
+        Every time.
+      </h1>
+      <p class="hero-sub">5+ years turning ambiguous problems into shipped products across AI/ML, IoT, and B2B SaaS. I don't just manage — I build, validate, and deliver at the intersection of data, users, and business strategy.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-lime">See engagement plans →</a>
+        <a href="#features" class="btn-ghost">Explore features</a>
+      </div>
+      <div class="hero-social-proof">
+        <div class="proof-item"><span class="proof-val">$5M+</span><span class="proof-label">Revenue impact</span></div>
+        <div class="proof-divider"></div>
+        <div class="proof-item"><span class="proof-val">$250K+</span><span class="proof-label">Funding secured</span></div>
+        <div class="proof-divider"></div>
+        <div class="proof-item"><span class="proof-val">120+</span><span class="proof-label">Discovery interviews</span></div>
+        <div class="proof-divider"></div>
+        <div class="proof-item"><span class="proof-val">95%</span><span class="proof-label">On-time delivery</span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: product card -->
+    <div class="hero-card">
+      <div class="hero-card-top">
+        <span class="product-name">Gauthami Hanamakonda</span>
+        <span class="product-tag">PM · Senior</span>
+      </div>
+      <div class="card-metrics">
+        <div class="cm"><div class="cm-val lime">$1.5M</div><div class="cm-label">CapEx/OpEx reduced</div></div>
+        <div class="cm"><div class="cm-val teal">6</div><div class="cm-label">Paid pilots secured</div></div>
+        <div class="cm"><div class="cm-val orange">$35K</div><div class="cm-label">Yale competition win</div></div>
+        <div class="cm"><div class="cm-val blue">3</div><div class="cm-label">0→1 products shipped</div></div>
+      </div>
+      <div class="card-stack">
+        <p class="stack-label">Core Stack</p>
+        <div class="stack-pills">
+          <span class="sp">AI/ML</span><span class="sp">IoT</span><span class="sp">RAG/LLMs</span>
+          <span class="sp">Agile</span><span class="sp">Figma</span><span class="sp">SQL</span>
+          <span class="sp">Power BI</span><span class="sp">Jira</span><span class="sp">AWS</span>
+        </div>
+      </div>
+      <div class="card-status">
+        <span class="status-dot">Available immediately</span>
+        <span class="status-hire">Open to hire</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint z" style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:0;animation:slideIn 1s ease 1.5s forwards;">
+    <span style="font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);">scroll</span>
+    <div style="width:1px;height:34px;background:linear-gradient(to bottom,var(--lime),transparent);animation:pulse 2s ease-in-out infinite;"></div>
+  </div>
+</section>
+
+<!-- TAGLINE BAND -->
+<section id="tagline" class="z">
+  <div class="wrap">
+    <div class="tagline-inner">
+      <p class="tagline-text r">Most PMs manage backlogs.<br>I manage <em>outcomes</em>.</p>
+      <div class="tagline-right r d1">
+        <div class="tstat"><div class="tstat-n">Yale</div><div class="tstat-l">Pitch Winner</div></div>
+        <div class="tstat"><div class="tstat-n">NSF</div><div class="tstat-l">I-Corps</div></div>
+        <div class="tstat"><div class="tstat-n">PSPO I</div><div class="tstat-l">Certified</div></div>
+        <div class="tstat"><div class="tstat-n">MS</div><div class="tstat-l">Business Analytics</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="z">
+  <div class="wrap">
+    <div class="section-header r">
+      <p class="section-eyebrow">What you get</p>
+      <h2 class="section-h2">Built different.<br>Ships on time.</h2>
+      <p class="section-sub">A product manager who thinks like a founder, moves like an engineer, and speaks the language of users and business.</p>
+    </div>
+    <div class="bento">
+      <div class="b-card b1 r d1">
+        <div class="b-icon ic-lime">🎯</div>
+        <span class="b-tag">Core Capability</span>
+        <div class="b-title">0→1 Product Builder</div>
+        <p class="b-body">From blank whiteboard to paying customers. I've built fleet management platforms, AI disaster tools, and IoT SaaS products from scratch — defining personas, writing specs, leading engineers, and shipping.</p>
+        <ul class="b-list">
+          <li>Jobs-to-be-done discovery</li>
+          <li>MVP scoping & sprint delivery</li>
+          <li>Pilot-to-production conversion</li>
+          <li>Series A readiness</li>
+        </ul>
+      </div>
+      <div class="b-card b2 r d2">
+        <div class="b-icon ic-teal">🧠</div>
+        <span class="b-tag">AI Fluency</span>
+        <div class="b-title">AI/ML Native PM</div>
+        <p class="b-body">Deep understanding of LLMs, RAG architectures, and Generative AI — not just as buzzwords but as product primitives. Can speak directly with ML engineers and translate to business stakeholders.</p>
+      </div>
+      <div class="b-card b3 r d3">
+        <div class="b-icon ic-orange">📊</div>
+        <span class="b-tag">Signal</span>
+        <div class="b-title">Data-Driven Decisions</div>
+        <div class="b-metric" style="color:var(--orange)">120+</div>
+        <div class="b-metric-label">Customer discovery interviews conducted</div>
+      </div>
+      <div class="b-card b4 r d4">
+        <div class="b-icon ic-blue">🚀</div>
+        <span class="b-tag">Delivery</span>
+        <div class="b-title">Ships on time</div>
+        <div class="b-metric" style="color:var(--blue)">95%</div>
+        <div class="b-metric-label">On-time delivery across teams</div>
+      </div>
+      <div class="b-card b5 r d2">
+        <div class="b-icon ic-lime">💡</div>
+        <span class="b-tag">Strategy</span>
+        <div class="b-title">Go-to-Market Architect</div>
+        <p class="b-body">Turned 120+ government interviews into a referral-led GTM that secured 6 paid pilots for an AI disaster platform. Market sizing, pricing strategy, investor narratives.</p>
+      </div>
+      <div class="b-card b6 r d1">
+        <div class="b-icon ic-teal">🤝</div>
+        <span class="b-tag">Cross-functional</span>
+        <div class="b-title">Leads Without Authority</div>
+        <p class="b-body">Coordinated 15-person cross-functional teams, aligned CEO vision with engineering constraints, and ran enterprise rollouts across 300 vehicles, 45 sites, and 14 utility locations. I bring teams together around shared outcomes — not just tasks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGELOG (EXPERIENCE) -->
+<section id="experience" class="z">
+  <div class="wrap">
+    <div class="section-header r">
+      <p class="section-eyebrow">Version History</p>
+      <h2 class="section-h2">Changelog</h2>
+      <p class="section-sub">Every role shipped something meaningful. Here's the release history.</p>
+    </div>
+    <div class="changelog">
+
+      <div class="cl-item r d1">
+        <div class="cl-dot"></div>
+        <div class="cl-version">v5.0</div>
+        <div class="cl-company">Fayble Inc.</div>
+        <div class="cl-period">Oct 2025 — Present</div>
+        <div class="cl-role">Product Strategy Consultant</div>
+        <ul class="cl-bullets">
+          <li>Defined freemium vs. paid packaging through competitive benchmarking and user segmentation, shaping the core monetization roadmap.</li>
+          <li>Designed dual currency system with behavioral pricing mechanics — decoy-anchor-hero packaging, remainder engineering, endowment-driven conversion — targeting 20% free-to-paid.</li>
+          <li>Sized AI gaming/social wagering market at $28B via TAM/SAM/SOM, anchoring pre-seed investor narrative.</li>
+        </ul>
+        <div class="cl-tags"><span class="ctag">Pricing</span><span class="ctag">Behavioral UX</span><span class="ctag">TAM/SAM/SOM</span><span class="ctag">0→1</span></div>
+      </div>
+
+      <div class="cl-item r d2">
+        <div class="cl-dot"></div>
+        <div class="cl-version">v4.0</div>
+        <div class="cl-company">Mudder AI</div>
+        <div class="cl-period">Jan 2025 — May 2025</div>
+        <div class="cl-role">Senior Product Manager</div>
+        <ul class="cl-bullets">
+          <li>Led 120+ discovery interviews with federal/state emergency agencies → user personas, MVP scope, referral-led GTM.</li>
+          <li>$35K first place, Yale Pitch Competition. Google partnership + 3 incubator agreements via NSF I-Corps.</li>
+          <li>6 paid pilot customers acquired through strategic feature prioritisation.</li>
+        </ul>
+        <div class="cl-tags"><span class="ctag">GovTech</span><span class="ctag">AI/ML</span><span class="ctag">Yale Winner</span><span class="ctag">NSF I-Corps</span></div>
+      </div>
+
+      <div class="cl-item r d3">
+        <div class="cl-dot"></div>
+        <div class="cl-version">v3.0</div>
+        <div class="cl-company">N-Smart Inc.</div>
+        <div class="cl-period">Feb 2022 — Aug 2023</div>
+        <div class="cl-role">Product Manager</div>
+        <ul class="cl-bullets">
+          <li>3 SaaS products shipped (Smart Pole, Tool Tracking, Inventory) — targeting $2M ARR, Series A secured.</li>
+          <li>POC to MVP in 3 weeks: fleet theft solution → $261K/month losses eliminated, production contract won.</li>
+          <li>Enterprise rollout: 300 vehicles, 45 sites, 14 utility locations. 95% uptime, 30% faster delivery cycle.</li>
+        </ul>
+        <div class="cl-tags"><span class="ctag">IoT</span><span class="ctag">Enterprise</span><span class="ctag">Series A</span><span class="ctag">Geofencing</span></div>
+      </div>
+
+      <div class="cl-item r d4">
+        <div class="cl-dot"></div>
+        <div class="cl-version">v2.0</div>
+        <div class="cl-company">Nivid Technologies</div>
+        <div class="cl-period">Jan 2020 — Jan 2022</div>
+        <div class="cl-role">Associate Product Manager</div>
+        <ul class="cl-bullets">
+          <li>Coca-Cola fleet MVP: 300 vehicles, 45 sites — $70K/year theft prevented, 98% client satisfaction.</li>
+          <li>Orange EU signal app: heatmap visualisation → €2M+ network coverage expansion across 3 EU markets.</li>
+          <li>Route efficiency +30%, fuel costs −$40K/year via automated BI dashboards.</li>
+        </ul>
+        <div class="cl-tags"><span class="ctag">Fortune 500</span><span class="ctag">ML Geofencing</span><span class="ctag">BI Dashboards</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="z">
+  <div class="wrap">
+    <div class="section-header r">
+      <p class="section-eyebrow">Portfolio</p>
+      <h2 class="section-h2">Side projects &<br>technical builds</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="pj r d1">
+        <div class="pj-header">
+          <span class="pj-num">01 / 04</span>
+          <span class="pj-result res-lime">33% return · 90%+ satisfaction</span>
+        </div>
+        <div class="pj-body">
+          <div class="pj-title">Ananda AI Trading Assistant</div>
+          <div class="pj-stack">LLMs · NLP · Python · FastAPI · Streamlit · TA-Lib</div>
+          <p class="pj-desc">AI-driven crypto trading platform integrating large language models with RSI signal models. 99% faster response times. Regulatory compliant.</p>
+        </div>
+      </div>
+      <div class="pj r d2">
+        <div class="pj-header">
+          <span class="pj-num">02 / 04</span>
+          <span class="pj-result res-teal">87% model accuracy</span>
+        </div>
+        <div class="pj-body">
+          <div class="pj-title">Time Series Feature Extraction</div>
+          <div class="pj-stack">Python · TSFRESH · PCA · SHAP · Random Forest · LSTM</div>
+          <p class="pj-desc">Key temporal feature extraction using TSFRESH and dimensionality reduction. Validated Random Forest and LSTM models delivering actionable business insights.</p>
+        </div>
+      </div>
+      <div class="pj r d3">
+        <div class="pj-header">
+          <span class="pj-num">03 / 04</span>
+          <span class="pj-result res-orange">$261K/month saved</span>
+        </div>
+        <div class="pj-body">
+          <div class="pj-title">Fleet Theft Prevention MVP</div>
+          <div class="pj-stack">IoT · Telematics · ML Geofencing · Live Data Pipeline</div>
+          <p class="pj-desc">POC to production in 3 weeks. Live vehicle tracking, route optimisation, anomaly detection for Coca-Cola + Fortune 500 clients. 98% satisfaction.</p>
+        </div>
+      </div>
+      <div class="pj r d4">
+        <div class="pj-header">
+          <span class="pj-num">04 / 04</span>
+          <span class="pj-result res-blue">6 pilots · $35K · Google</span>
+        </div>
+        <div class="pj-body">
+          <div class="pj-title">Disaster Intelligence Platform</div>
+          <div class="pj-stack">AI · Geospatial ML · Customer Discovery · GTM</div>
+          <p class="pj-desc">120+ government discovery interviews → referral-led GTM → 6 paid pilots, Google partnership, $35K Yale win, 3 incubators via NSF I-Corps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS / SPECS -->
+<section id="skills" class="z">
+  <div class="wrap">
+    <div class="section-header r">
+      <p class="section-eyebrow">Technical Specifications</p>
+      <h2 class="section-h2">Full spec sheet</h2>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card r d1">
+        <div class="spec-icon">🎯</div>
+        <div class="spec-title">Product Management</div>
+        <ul class="spec-list">
+          <li>Product Strategy & Roadmapping</li>
+          <li>Customer Discovery</li>
+          <li>Go-to-Market Strategy</li>
+          <li>Pricing & Packaging</li>
+          <li>A/B Testing</li>
+          <li>Feature Prioritisation</li>
+          <li>Competitive Analysis</li>
+        </ul>
+      </div>
+      <div class="spec-card r d2">
+        <div class="spec-icon">⚙️</div>
+        <div class="spec-title">Technical</div>
+        <ul class="spec-list">
+          <li>RAG Architecture</li>
+          <li>LLM Integration</li>
+          <li>Prompt Engineering</li>
+          <li>Generative AI</li>
+          <li>API Design</li>
+          <li>Geospatial ML</li>
+          <li>IoT Systems</li>
+          <li>Python · SQL</li>
+        </ul>
+      </div>
+      <div class="spec-card r d3">
+        <div class="spec-icon">📈</div>
+        <div class="spec-title">Data & Analytics</div>
+        <ul class="spec-list">
+          <li>Tableau · Power BI</li>
+          <li>Segmentation</li>
+          <li>Predictive Modelling</li>
+          <li>LSTM · Random Forest</li>
+          <li>TAM/SAM/SOM</li>
+          <li>Deep Learning</li>
+        </ul>
+      </div>
+      <div class="spec-card r d4">
+        <div class="spec-icon">🛠️</div>
+        <div class="spec-title">Tools & Platforms</div>
+        <ul class="spec-list">
+          <li>Jira · Confluence</li>
+          <li>Azure DevOps</li>
+          <li>Figma · Miro</li>
+          <li>Notion · Smartsheet</li>
+          <li>AWS</li>
+          <li>Draw.io</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS / CONTACT -->
+<section id="contact" class="z">
+  <div class="wrap">
+    <div class="section-header r" style="text-align:center; align-items:center;">
+      <p class="section-eyebrow">Engagement Plans</p>
+      <h2 class="section-h2">Choose your plan</h2>
+      <p class="section-sub" style="margin:0 auto;">How do you want to work with me? Let's find the right fit.</p>
+    </div>
+    <div class="plans-grid">
+
+      <div class="plan r d1">
+        <div class="plan-type">Explore</div>
+        <div class="plan-title">Coffee Chat</div>
+        <p class="plan-desc">Let's talk. No strings. I'll share my thinking on AI product strategy, your roadmap challenges, or just what I'm learning right now.</p>
+        <ul class="plan-perks">
+          <li>30-min video call</li>
+          <li>Product strategy discussion</li>
+          <li>No commitment required</li>
+          <li class="muted">Not for recruiting spam</li>
+        </ul>
+        <a href="mailto:gauthami.hana@gmail.com?subject=Coffee%20Chat" class="plan-cta cta-outline">Start a conversation →</a>
+      </div>
+
+      <div class="plan plan-featured r d2">
+        <div class="plan-featured-badge">Most Popular</div>
+        <div class="plan-type">Full-time</div>
+        <div class="plan-title">Senior PM</div>
+        <p class="plan-desc">You need someone who can own a product from discovery to delivery. I bring 0→1 experience, technical depth, and a bias for shipping.</p>
+        <ul class="plan-perks">
+          <li>Full ownership of product area</li>
+          <li>Cross-functional team leadership</li>
+          <li>Discovery → roadmap → delivery</li>
+          <li>AI/ML & IoT domain expertise</li>
+          <li>Go-to-market strategy</li>
+          <li>Boston, MA · open to relocate</li>
+        </ul>
+        <a href="mailto:gauthami.hana@gmail.com?subject=Senior%20PM%20Role" class="plan-cta cta-lime">Let's talk →</a>
+      </div>
+
+      <div class="plan r d3">
+        <div class="plan-type">Contract</div>
+        <div class="plan-title">Consulting</div>
+        <p class="plan-desc">Need help with a specific challenge? Pricing strategy, GTM planning, AI product discovery, or investor narrative. I can jump in fast.</p>
+        <ul class="plan-perks">
+          <li>Scoped project engagement</li>
+          <li>Pricing & monetization strategy</li>
+          <li>AI product roadmap advisory</li>
+          <li>Customer discovery & synthesis</li>
+          <li class="muted">Minimum 4-week engagement</li>
+        </ul>
+        <a href="mailto:gauthami.hana@gmail.com?subject=Consulting%20Inquiry" class="plan-cta cta-outline">Discuss scope →</a>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;font-size:0.78rem;color:var(--dim);margin-top:2.5rem;" class="r">
+      Or just email directly: <a href="mailto:gauthami.hana@gmail.com" style="color:var(--lime);text-decoration:none;">gauthami.hana@gmail.com</a>
+    </p>
+  </div>
+</section>
+
+<footer class="z">
+  <p>© 2026 Gauthami Hanamakonda · Boston, MA</p>
+  <div class="foot-links">
+    <a href="mailto:gauthami.hana@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/gauthamihgopal" target="_blank">LinkedIn</a>
+    <a href="resume.pdf">Résumé</a>
+  </div>
+</footer>
+
+<script>
+  /* ── BACKGROUND ── */
+  const cv = document.getElementById('bg');
+  const cx = cv.getContext('2d');
+  let W, H, orbs;
+  const COLS = [{r:160,g:220,b:60},{r:40,g:180,b:160},{r:80,g:130,b:200},{r:220,g:120,b:50}];
+
+  function mk(i) {
+    const c = COLS[i % COLS.length];
+    return { x:Math.random()*W, y:Math.random()*H, r:350+Math.random()*300,
+      vx:(Math.random()-.5)*.28, vy:(Math.random()-.5)*.28,
+      a:.035+Math.random()*.04, rc:c.r, gc:c.g, bc:c.b,
+      ph:Math.random()*Math.PI*2, fr:.0002+Math.random()*.00025 };
+  }
+
+  function resize() {
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    orbs = Array.from({length:7},(_,i)=>mk(i));
+  }
+
+  function draw(t) {
+    cx.clearRect(0,0,W,H);
+    orbs.forEach(o => {
+      o.x+=o.vx; o.y+=o.vy;
+      if(o.x<-o.r) o.x=W+o.r; if(o.x>W+o.r) o.x=-o.r;
+      if(o.y<-o.r) o.y=H+o.r; if(o.y>H+o.r) o.y=-o.r;
+      const p=o.a+Math.sin(t*o.fr+o.ph)*.015;
+      const g=cx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      g.addColorStop(0,`rgba(${o.rc},${o.gc},${o.bc},${p})`);
+      g.addColorStop(.5,`rgba(${o.rc},${o.gc},${o.bc},${p*.3})`);
+      g.addColorStop(1,`rgba(${o.rc},${o.gc},${o.bc},0)`);
+      cx.beginPath(); cx.arc(o.x,o.y,o.r,0,Math.PI*2);
+      cx.fillStyle=g; cx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  addEventListener('resize', resize); resize(); requestAnimationFrame(draw);
+
+  addEventListener('mousemove', e => {
+    const mx=(e.clientX/W-.5)*2, my=(e.clientY/H-.5)*2;
+    orbs.forEach((o,i)=>{ const s=(i%3+1)*.12; o.vx+=mx*s*.007; o.vy+=my*s*.007; o.vx*=.96; o.vy*=.96; });
+  });
+
+  /* ── REVEAL ── */
+  const ro = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}
+  }),{threshold:.08});
+  document.querySelectorAll('.r').forEach(el=>ro.observe(el));
+
+  /* ── NAV ACTIVE ── */
+  const secs = document.querySelectorAll('section[id]');
+  const nls = document.querySelectorAll('.nav-links a');
+  const so = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting) nls.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+e.target.id));
+  }),{threshold:.3});
+  secs.forEach(s=>so.observe(s));
+
+  /* ── HAMBURGER ── */
+  const nt=document.getElementById('nt'), nm=document.getElementById('nm');
+  nt.addEventListener('click',()=>{
+    const o=nm.classList.toggle('open');
+    nt.classList.toggle('open',o); nt.setAttribute('aria-expanded',o);
+  });
+  nm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    nm.classList.remove('open'); nt.classList.remove('open');
+  }));
+</script>
+</body>
+</html>
